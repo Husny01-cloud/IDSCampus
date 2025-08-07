@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="IDS International Campus - Global Higher Education Provider">
+  <title>IDS International Campus</title>
+  <link rel="icon" href="https://img.icons8.com/doodle/48/university.png">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;400&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Roboto', sans-serif; }
+    .nav-link { cursor: pointer; transition: color 0.2s; }
+    .nav-link.active { color: #2563eb; border-bottom: 2px solid #2563eb; }
+    .link-btn { color: #2563eb; cursor: pointer; text-decoration: underline; transition: color .2s; }
+    .link-btn:hover { color: #1d4ed8; }
+    .fade-in { animation: fadeIn 0.8s; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: none;}}
+    .shadow-custom { box-shadow: 0 4px 24px 0 rgba(37,99,235,0.07);}
+    .glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(6px);}
+    /* Remove number input arrows */
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+    input[type=number] { -moz-appearance: textfield; }
+    /* About Section Animations */
+    .about-card { transition: box-shadow .3s, transform .3s; }
+    .about-card:hover { box-shadow: 0 8px 30px 0 rgba(37,99,235,0.15); transform: translateY(-4px) scale(1.025);}
+    .animate-fadeIn { animation: fadeIn 0.7s; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-30 bg-white shadow-custom glass">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-4 py-3">
+      <div class="flex items-center space-x-3">
+        <img src="E:\New folder\Geography_World_Globe_Logo_Logo_Maker___BrandCrowd_-_Google_Chrome_7_25_2025_11_15_17_PM-removebg-preview.png" alt="IDS Logo" class="h-10 w-10">
+        <span class="font-montserrat font-bold text-xl text-blue-800">IDS International Campus</span>
+      </div>
+      <nav class="hidden md:flex space-x-8 text-base font-semibold">
+        <span class="nav-link active" onclick="navigate('home')">Home</span>
+        <span class="nav-link" onclick="navigate('about')">About</span>
+        <span class="nav-link" onclick="navigate('programs')">Programs</span>
+        <span class="nav-link" onclick="navigate('campus')">Campus Life</span>
+        <span class="nav-link" onclick="navigate('contact')">Contact</span>
+        <span class="nav-link" onclick="navigate('verify')">Student Verification</span>
+      </nav>
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden focus:outline-none" onclick="toggleMenu()">
+        <svg class="w-7 h-7 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="md:hidden hidden px-4 pb-3 bg-white border-t">
+      <div class="flex flex-col space-y-2 text-base font-semibold">
+        <span class="nav-link active" onclick="navigate('home');toggleMenu()">Home</span>
+        <span class="nav-link" onclick="navigate('about');toggleMenu()">About</span>
+        <span class="nav-link" onclick="navigate('programs');toggleMenu()">Programs</span>
+        <span class="nav-link" onclick="navigate('campus');toggleMenu()">Campus Life</span>
+        <span class="nav-link" onclick="navigate('contact');toggleMenu()">Contact</span>
+        <span class="nav-link" onclick="navigate('verify');toggleMenu()">Student Verification</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="min-h-screen">
+    <!-- Home Section -->
+    <section id="section-home" class="fade-in max-w-7xl mx-auto px-4 py-12 md:py-20 flex flex-col md:flex-row items-center justify-between">
+      <div class="md:w-1/2 mb-10 md:mb-0">
+        <h1 class="text-4xl md:text-5xl font-bold font-montserrat text-blue-800 mb-6 leading-tight">Empowering Minds. Shaping Futures.</h1>
+        <p class="text-lg md:text-xl mb-8 text-gray-700">
+          Welcome to IDS International Campus – a global leader in higher education, offering world-class programs, diverse campus life, and a gateway to future opportunities. Join a thriving community of learners, innovators, and leaders.
+        </p>
+        <div class="flex space-x-4">
+          <button class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2 rounded-lg shadow transition" onclick="navigate('programs')">Explore Programs</button>
+          <button class="bg-white border border-blue-700 hover:bg-blue-50 text-blue-700 font-semibold px-6 py-2 rounded-lg shadow transition" onclick="navigate('verify')">Student Verification</button>
+        </div>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=700&q=80" alt="IDS Campus" class="rounded-3xl shadow-lg w-full max-w-md md:max-w-lg transition-all duration-500 hover:scale-105">
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="section-about" class="hidden fade-in max-w-7xl mx-auto px-4 py-12 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-blue-800 mb-8">About IDS International Campus</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-10">
+        <div>
+          <p class="text-lg text-gray-700 mb-6">
+            IDS International Campus is a globally recognized higher education provider, committed to fostering academic excellence, innovation, and inclusivity. Our mission is to empower students from all backgrounds with transformative learning experiences, preparing them to become leaders and changemakers in an interconnected world.
+          </p>
+          <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1 text-base">
+            <li>Accredited and globally respected degrees</li>
+            <li>International faculty and diverse student body</li>
+            <li>Cutting-edge research and innovation</li>
+            <li>Strong industry and academic partnerships</li>
+            <li>Personalized career and student services</li>
+          </ul>
+        </div>
+        <div class="flex justify-center">
+          <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=600&q=80" alt="About IDS" class="rounded-2xl shadow-lg w-full max-w-md transition-all duration-500 hover:scale-105">
+        </div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="about-card bg-white rounded-xl shadow-custom p-7 flex flex-col items-center text-center">
+          <svg class="w-10 h-10 mb-3 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 14l9-5-9-5-9 5 9 5zm0 7v-6m0 0l-9-5m9 5l9-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="text-xl font-semibold mb-2">Our Vision</h3>
+          <p class="text-gray-700">To be a catalyst for global transformation through accessible, innovative, and inclusive education.</p>
+        </div>
+        <div class="about-card bg-white rounded-xl shadow-custom p-7 flex flex-col items-center text-center">
+          <svg class="w-10 h-10 mb-3 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M19 21H5a2 2 0 01-2-2V7a2 2 0 012-2h4l2-2 2 2h4a2 2 0 012 2v12a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="text-xl font-semibold mb-2">Our Mission</h3>
+          <p class="text-gray-700">To empower students with knowledge, skills, and values for success and responsible leadership in a global society.</p>
+        </div>
+        <div class="about-card bg-white rounded-xl shadow-custom p-7 flex flex-col items-center text-center">
+          <svg class="w-10 h-10 mb-3 text-blue-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9 9h.01" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 9h.01" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <h3 class="text-xl font-semibold mb-2">Global Community</h3>
+          <p class="text-gray-700">IDS welcomes students from over 50 countries, fostering a dynamic and multicultural learning environment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="section-programs" class="hidden fade-in max-w-7xl mx-auto px-4 py-12 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-blue-800 mb-8">Our Programs</h2>
+      <p class="text-lg mb-8 text-gray-700 max-w-2xl">
+        IDS International Campus offers a comprehensive portfolio of programs across various disciplines, designed to meet the demands of a rapidly evolving world. Our rigorous curriculum, global faculty, and practical approach prepare students for successful careers and leadership roles.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-custom p-7 flex flex-col items-start transition hover:shadow-lg group">
+          <div class="mb-4 text-blue-700">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M12 14l9-5-9-5-9 5 9 5zm0 7v-6m0 0l-9-5m9 5l9-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Undergraduate Degrees</h3>
+          <ul class="mb-2 text-gray-700 list-disc list-inside space-y-1 text-base">
+            <li>Bachelor of Business Administration (BBA)</li>
+            <li>Bachelor of Science in Computer Science (BSc CS)</li>
+            <li>Bachelor of Arts in International Relations (BA IR)</li>
+          </ul>
+          <span class="link-btn mt-auto" onclick="navigate('contact')">Request Info</span>
+        </div>
+        <div class="bg-white rounded-xl shadow-custom p-7 flex flex-col items-start transition hover:shadow-lg group">
+          <div class="mb-4 text-blue-700">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M19 21H5a2 2 0 01-2-2V7a2 2 0 012-2h4l2-2 2 2h4a2 2 0 012 2v12a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Postgraduate Degrees</h3>
+          <ul class="mb-2 text-gray-700 list-disc list-inside space-y-1 text-base">
+            <li>Master of Business Administration (MBA)</li>
+            <li>MSc in Data Science</li>
+            <li>MA in Education Leadership</li>
+          </ul>
+          <span class="link-btn mt-auto" onclick="navigate('contact')">Request Info</span>
+        </div>
+        <div class="bg-white rounded-xl shadow-custom p-7 flex flex-col items-start transition hover:shadow-lg group">
+          <div class="mb-4 text-blue-700">
+            <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 9h.01" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M15 9h.01" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Short Courses & Certificates</h3>
+          <ul class="mb-2 text-gray-700 list-disc list-inside space-y-1 text-base">
+            <li>Digital Marketing</li>
+            <li>Project Management</li>
+            <li>Language Immersion Courses</li>
+          </ul>
+          <span class="link-btn mt-auto" onclick="navigate('contact')">Request Info</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Campus Life Section -->
+    <section id="section-campus" class="hidden fade-in max-w-7xl mx-auto px-4 py-12 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-blue-800 mb-8">Campus Life</h2>
+      <p class="text-lg mb-8 text-gray-700 max-w-2xl">
+        Beyond academics, IDS International Campus offers a vibrant and diverse campus life. Students benefit from a truly global community, cutting-edge facilities, and a range of clubs, events, and opportunities for personal growth.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <div class="bg-white rounded-xl shadow-custom p-6">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Clubs" class="rounded-lg mb-4 w-full h-40 object-cover">
+          <h4 class="text-lg font-semibold mb-2 text-blue-700">Clubs & Societies</h4>
+          <p class="text-gray-700 mb-2">Join sports, arts, coding, entrepreneurship, or volunteering clubs to connect, collaborate, and grow your interests.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-custom p-6">
+          <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=400&q=80" alt="Facilities" class="rounded-lg mb-4 w-full h-40 object-cover">
+          <h4 class="text-lg font-semibold mb-2 text-blue-700">World-Class Facilities</h4>
+          <p class="text-gray-700 mb-2">Modern libraries, digital labs, collaborative spaces, and comfortable residences foster a dynamic learning environment.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-custom p-6">
+          <img src="https://images.unsplash.com/photo-1517520287167-4bbf64a00d66?auto=format&fit=crop&w=400&q=80" alt="Events" class="rounded-lg mb-4 w-full h-40 object-cover">
+          <h4 class="text-lg font-semibold mb-2 text-blue-700">Events & Networking</h4>
+          <p class="text-gray-700 mb-2">From global guest lectures to cultural festivals, our campus calendar is packed with enriching experiences.</p>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row items-center md:space-x-8">
+        <img src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=500&q=80" alt="Campus Students" class="rounded-2xl shadow-lg w-full md:w-1/2 mb-8 md:mb-0">
+        <div class="md:w-1/2 ml-0 md:ml-8">
+          <h5 class="text-xl font-semibold text-blue-700 mb-3">Student Voices</h5>
+          <blockquote class="italic text-gray-700 mb-3">"The diversity and energy at IDS gave me lifelong friends and global perspective. Campus life here is truly unforgettable!"</blockquote>
+          <span class="font-semibold text-gray-600">— Maria T., IDS Graduate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="section-contact" class="hidden fade-in max-w-7xl mx-auto px-4 py-12 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-blue-800 mb-8">Contact Us</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div>
+          <form id="contactForm" class="bg-white rounded-xl shadow-custom p-8 flex flex-col space-y-5">
+            <div>
+              <label class="block text-gray-700 font-semibold mb-1">Full Name</label>
+              <input type="text" name="name" required class="w-full px-4 py-2 border rounded-lg focus:border-blue-500 focus:outline-none transition" placeholder="Your Name">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-1">Email</label>
+              <input type="email" name="email" required class="w-full px-4 py-2 border rounded-lg focus:border-blue-500 focus:outline-none transition" placeholder="you@example.com">
+            </div>
+            <div>
+              <label class="block text-gray-700 font-semibold mb-1">Message</label>
+              <textarea name="message" rows="4" required class="w-full px-4 py-2 border rounded-lg focus:border-blue-500 focus:outline-none transition" placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2 rounded-lg transition shadow">Send Message</button>
+            <div id="contactSuccess" class="hidden text-green-700 font-semibold mt-2">Thank you, your message has been sent!</div>
+          </form>
+        </div>
+        <div class="flex flex-col space-y-6">
+          <div>
+            <h4 class="font-semibold text-lg text-blue-700 mb-1">Global Headquarters</h4>
+            <p class="text-gray-700">
+              03 Colombo, SriLanka<br>
+              <span class="font-semibold">Phone:</span> +94 75 145 8996<br>
+              <span class="font-semibold">Email:</span> idsinternationalcampus@gmail.com
+            </p>
+          </div>
+          <div>
+            <h4 class="font-semibold text-lg text-blue-700 mb-1">Follow Us</h4>
+            <div class="flex space-x-4">
+              <span class="link-btn" onclick="window.open('https://linkedin.com','_blank')">LinkedIn</span>
+              <span class="link-btn" onclick="window.open('https://facebook.com',' https://facebook.com/profile.php?id=61578927635167')">Facebook</span>
+              <span class="link-btn" onclick="window.open('https://instagram.com',' https://instagram.com/ids_campus2/')">Instagram</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Verification Section -->
+    <section id="section-verify" class="hidden fade-in max-w-2xl mx-auto px-4 py-12 md:py-20">
+      <h2 class="text-3xl md:text-4xl font-bold font-montserrat text-blue-800 mb-8 text-center">Student Verification System</h2>
+      <div class="bg-white rounded-xl shadow-custom p-8">
+        <p class="text-gray-700 mb-6 text-center">
+          Employers, institutions, and authorized third parties can securely verify the enrollment or graduation status of IDS students. Please enter the student's unique Certificate ID or student ID below.
+        </p>
+        <form id="verifyForm" class="flex flex-col space-y-5" autocomplete="off">
+          <div>
+            <label class="block text-gray-700 font-semibold mb-1">Certificate ID / Student ID</label>
+            <input type="text" name="studentId" required maxlength="20" class="w-full px-4 py-2 border rounded-lg focus:border-blue-500 focus:outline-none transition" placeholder="Enter code or ID">
+          </div>
+          <button type="submit" class="bg-blue-700 hover:bg-blue-800 text-white font-semibold px-6 py-2 rounded-lg transition shadow">Verify Student</button>
+        </form>
+        <div id="verifyResult" class="mt-6"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-800 text-white py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row md:items-center md:justify-between space-y-5 md:space-y-0">
+      <div>
+        <span class="font-montserrat font-bold text-xl">IDS International Campus</span>
+        <p class="text-sm mt-2">Empowering Minds. Shaping Futures.</p>
+      </div>
+      <div class="flex flex-col md:flex-row md:items-center md:space-x-6 space-y-2 md:space-y-0">
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('home')">Home</span>
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('about')">About</span>
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('programs')">Programs</span>
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('campus')">Campus Life</span>
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('contact')">Contact</span>
+        <span class="link-btn text-white hover:text-blue-200" onclick="navigate('verify')">Student Verification</span>
+      </div>
+      <div class="text-sm text-blue-200">© 2025 IDS International Campus. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- JavaScript for Navigation and Forms -->
+  <script>
+    const sectionIds = ['home','about','programs','campus','contact','verify'];
+    function navigate(section) {
+      sectionIds.forEach(id => {
+        document.getElementById('section-' + id).classList.add('hidden');
+        document.getElementById('section-' + id).classList.remove('fade-in');
+      });
+      document.getElementById('section-' + section).classList.remove('hidden');
+      setTimeout(()=> {
+        document.getElementById('section-' + section).classList.add('fade-in');
+      },10);
+
+      // Update nav active
+      document.querySelectorAll('.nav-link').forEach(link=>link.classList.remove('active'));
+      // For desktop nav
+      document.querySelectorAll('nav .nav-link').forEach(link=>{
+        if(link.textContent.replace(/\s/g,'').toLowerCase().includes(
+          section==='verify'?'studentverification':section
+        ))
+          link.classList.add('active');
+      });
+      // For mobile nav
+      document.querySelectorAll('#mobileMenu .nav-link').forEach(link=>{
+        if(link.textContent.replace(/\s/g,'').toLowerCase().includes(
+          section==='verify'?'studentverification':section
+        ))
+          link.classList.add('active');
+      });
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    // Mobile menu
+    function toggleMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+    // Hide mobile menu on resize up
+    window.addEventListener('resize',()=>{
+      if(window.innerWidth>=768) document.getElementById('mobileMenu').classList.add('hidden');
+    });
+
+    // Contact Form Submission (Fake, client-side only)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      setTimeout(()=>{ document.getElementById('contactSuccess').classList.add('hidden'); }, 4000);
+      this.reset();
+    });
+
+    // --- Student Verification System ---
+    const studentRecords = [
+      { id: 'IDS2023001', name: 'Sarah Lee', status: 'Graduated', program: 'MBA', year: '2023', email: 'sarah.lee@ids.edu' },
+      { id: 'IDS2023012', name: 'John Smith', status: 'Enrolled', program: 'BSc Computer Science', year: '2024', email: 'john.smith@ids.edu' },
+      { id: 'VER-54821', name: 'Maria Torres', status: 'Graduated', program: 'BA International Relations', year: '2022', email: 'maria.torres@ids.edu' },
+      { id: 'IDS2024123', name: 'Ahmed Khan', status: 'Enrolled', program: 'MSc Data Science', year: '2025', email: 'ahmed.khan@ids.edu' },
+      { id: 'GRAD2023-007', name: 'Priya Patel', status: 'Graduated', program: 'BBA', year: '2023', email: 'priya.patel@ids.edu' }
+    ];
+
+    document.getElementById('verifyForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const input = this.studentId.value.trim();
+      const resultDiv = document.getElementById('verifyResult');
+      resultDiv.innerHTML = '<div class="text-center text-blue-600 animate-pulse">Verifying...</div>';
+      setTimeout(()=>{
+        const found = studentRecords.find(stu => stu.id.toLowerCase() === input.toLowerCase());
+        if(found){
+          resultDiv.innerHTML = `
+            <div class="bg-green-50 border border-green-200 rounded-lg p-5 text-green-800 animate-fadeIn">
+              <div class="flex items-center space-x-3 mb-2">
+                <svg class="w-7 h-7 text-green-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span class="font-semibold text-lg">Student Verified</span>
+              </div>
+              <div class="ml-2">
+                <p><span class="font-semibold">Name:</span> ${found.name}</p>
+                <p><span class="font-semibold">Program:</span> ${found.program}</p>
+                <p><span class="font-semibold">Status:</span> ${found.status}</p>
+                <p><span class="font-semibold">Cohort Year:</span> ${found.year}</p>
+                <p><span class="font-semibold">Institution:</span> IDS International Campus</p>
+              </div>
+            </div>
+          `;
+        } else {
+          resultDiv.innerHTML = `
+            <div class="bg-red-50 border border-red-200 rounded-lg p-5 text-red-700 animate-fadeIn">
+              <div class="flex items-center space-x-3 mb-2">
+                <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+                <span class="font-semibold text-lg">Record Not Found</span>
+              </div>
+              <div class="ml-2">
+                <p>
+                  No student could be verified with the entered code or ID.<br>
+                  Please double-check the information or <span class="link-btn" onclick="navigate('contact')">contact IDS</span> for assistance.
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      }, 1000);
+      this.reset();
+    });
+
+    // Initial Page Load
+    navigate('home');
+  </script>
+</body>
+</html>
